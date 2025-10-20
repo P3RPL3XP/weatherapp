@@ -1,38 +1,114 @@
-.App {
-  text-align: center;
+body {
+  background: linear-gradient(45deg, #f3ec78, #af4261); /* Gradient background */
+  backdrop-filter: blur(10px); /* Adds a blur effect for the glassy look */
+  margin: 0;
+  min-height: 100vh; /* Ensures the gradient covers the entire viewport */
+}
+.glass-container {
+  background: rgba(255, 255, 255, 0.2); /* Semi-transparent white */
+  backdrop-filter: blur(10px);
+  border-radius: 10px; /* Rounded corners */
+  border: 1px solid rgba(255, 255, 255, 0.3); /* Light border */
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.glass-container:hover {
+  border-color: #fba3dc; /* Light blue border on hover */
+  box-shadow: 0 0 10px rgb(211, 173, 230), 0 0 20px #e597e8; /* Glow effect */
+  animation: glow 1.5s infinite alternate; /* Pulsating glow animation */
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+@keyframes glow {
+  0% {
+    border-color: #e498ee;
+    box-shadow: 0 0 10px lightblue, 0 0 20px lightblue;
+  }
+  100% {
+    border-color: rgba(173, 216, 230, 0.5); /* Lighter blue with reduced opacity */
+    box-shadow: 0 0 20px #cd67d8, 0 0 40px lightblue;
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+
+
+
+
+/* Custom animations */
+@keyframes fallFromTop {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
-.App-link {
-  color: #61dafb;
+@keyframes riseFromBottom {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+@keyframes slideFromLeft {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
   }
-  to {
-    transform: rotate(360deg);
+  100% {
+    transform: translateX(0);
+    opacity: 1;
   }
+}
+
+@keyframes slideFromRight {
+  0% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Apply animations to Tailwind CSS */
+.animate-fall-from-top {
+  animation: fallFromTop 1s ease-out;
+}
+
+.animate-rise-from-bottom {
+  animation: riseFromBottom 1s ease-out;
+}
+
+.animate-slide-from-left {
+  animation: slideFromLeft 1s ease-out;
+}
+
+.animate-slide-from-right {
+  animation: slideFromRight 1s ease-out;
+}
+
+/* Add delays to animations */
+.animate-fall-from-top.delay-1 {
+  animation-delay: 0.5s;
+}
+
+.animate-rise-from-bottom.delay-2 {
+  animation-delay: 1s;
+}
+
+.animate-slide-from-left.delay-3 {
+  animation-delay: 1.5s;
+}
+
+.animate-slide-from-right.delay-4 {
+  animation-delay: 2s;
 }
